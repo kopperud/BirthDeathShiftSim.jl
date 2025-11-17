@@ -1,7 +1,7 @@
 name = "BirthDeathShiftSim"
 uuid = "ad479ac2-0729-4de6-bd45-24a4975c5af2"
-authors = ["Bjorn Tore Kopperud <kopperud@protonmail.com>"]
 version = "0.1.0"
+authors = ["Bjorn Tore Kopperud <kopperud@protonmail.com>"]
 
 [deps]
 Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
@@ -15,6 +15,7 @@ Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
 BirthDeathShiftSimMakieExt = ["Makie"]
 
 [compat]
+Makie = "0.24"
 ProgressMeter = "1.10.2"
 julia = "1"
 
