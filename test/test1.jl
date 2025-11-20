@@ -2,6 +2,8 @@ using Revise
 using Random
 using BirthDeathShiftSim
 using Distributions
+using ProgressMeter
+using OrdinaryDiffEq
 
 λ = 1.0
 μ = 1.0
@@ -140,34 +142,32 @@ et = ExtantTip()
 model = BirthDeathShift(λ, μ, η)
 
 
-state = 1
 maxtips = 100
 maxtime = 5.0
 
-X = zeros(2,2)
+X = zeros(3,2)
 
-trees = Root[]
 
-for _ in 1:700_000
+@showprogress for _ in 1:500_000_000
     starting_state = rand([1, 2])
     tree = simulate(model, maxtime, maxtips; starting_state = starting_state, start = :origin)
-    push!(trees, tree)
-end
 
-for (i, tree) in enumerate(trees)
+    j = findall(model.λ .== tree.children[1].λ[1])[1]
+
     ntaxa = number_of_taxa(tree)
+
     if ntaxa == 1
-        j = findall(model.λ .== tree.children[1].λ[1])[1]
         i = findall(model.λ .== tree.children[1].λ[end])[1]
        
         X[i,j] += 1
+    else
+        X[3,j] += 1
     end
+
 end
 
-
 X
-
-P = X ./ (ones(2) * sum(X, dims = 2)')
+P = X ./ (ones(3) * sum(X, dims = 1))
 
 P_theoretical
 

@@ -73,5 +73,9 @@ rand(wait_distribution)
 
 
 
+model = BirthDeathShiftContinuous(0.1, 0.05, 0.01)
+
+root = simulate(model, time_limit, taxa_limit); reindex!(root)
+BirthDeathShiftSim.treeplot(root)
 
 
